@@ -1,0 +1,45 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: orionpay-merchant-reconciliation
+
+  # --- BANCO DE DADOS ---
+  datasource:
+    url: jdbc:postgresql://${SPRING_DATASOURCE_HOST:localhost}:5432/orionpay_db
+    username: ${SPRING_DATASOURCE_USERNAME:orion_admin}
+    password: ${SPRING_DATASOURCE_PASSWORD:orion_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+    # --- MENSAGERIA (Corrigido sem duplicatas) ---
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: 5672
+    username: ${SPRING_RABBITMQ_USER:orion_admin}
+    password: ${SPRING_RABBITMQ_PASS:orion_password}
+
+  batch:
+    job:
+      enabled: false
+    jdbc:
+      initialize-schema: always
+
+# Configurações customizadas da aplicação
+app:
+  reconciliation:
+    #cron: "0 0/5 * * * ?" # Rodar a cada 5 minutos
+    cron: "0 * * * * ?"
+
+logging:
+  level:
+    root: INFO
+    com.orionpay.merchant.reconciliation: DEBUG
+    org.springframework.batch: INFO
